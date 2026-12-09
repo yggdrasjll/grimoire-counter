@@ -7,7 +7,7 @@ It counts what you carry for each client, and only when Hypixel itself confirms 
 
 | Carry | Counts when |
 | --- | --- |
-| Slayer bosses (Voidgloom, Inferno, Revenant, Tarantula, Sven, Riftstalker) | a boss with your client's name on it dies near you, and it is the booked slayer and tier. Each boss counts once. A boss that despawns with health left (quest failed, the client died, you left) never counts. Loot share lines count nothing. |
+| Slayer bosses (Voidgloom, Inferno, Revenant, Tarantula, Sven, Riftstalker; the Tier V bosses too: Atoned Horror, Conjoined Brood, and Wolf Slayer's Packmaster Soul) | a boss with your client's name on it dies near you, and it is the booked slayer and tier. Each boss counts once. A boss that despawns with health left (quest failed, the client died, you left) never counts. Loot share lines count nothing. |
 | Dungeons (Entrance, F1–F7, M1–M7) | the run started with your client in it, on the booked floor, and the end screen says the boss was defeated. A failed run never counts. |
 | Kuudra (Basic to Infernal) | the run started with your client in it, on the booked tier, and Kuudra went down. A defeat never counts. |
 

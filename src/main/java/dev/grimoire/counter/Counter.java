@@ -74,7 +74,7 @@ public final class Counter {
 	}
 
 	public static final String[][] PRICE_ROWS = {
-		{"void", "3"}, {"void", "4"}, {"blaze", "2"}, {"blaze", "3"}, {"blaze", "4"}, {"rev", "4"}, {"rev", "5"}, {"tara", "4"}, {"tara", "5"}, {"sven", "4"},
+		{"void", "3"}, {"void", "4"}, {"blaze", "2"}, {"blaze", "3"}, {"blaze", "4"}, {"rev", "4"}, {"rev", "5"}, {"tara", "4"}, {"tara", "5"}, {"sven", "4"}, {"sven", "5"},
 		{"kuudra", "1"}, {"kuudra", "2"}, {"kuudra", "3"}, {"kuudra", "4"}, {"kuudra", "5"},
 		{"dungeon", "f4"}, {"dungeon", "f5"}, {"dungeon", "f6"}, {"dungeon", "f7"}, {"dungeon", "m1"}, {"dungeon", "m2"}, {"dungeon", "m3"}, {"dungeon", "m4"}, {"dungeon", "m5"}, {"dungeon", "m6"}, {"dungeon", "m7"},
 		// every other carry the counter knows (after the usual ones, so a trade is matched to those first)
@@ -82,7 +82,7 @@ public final class Counter {
 		{"vamp", "5"}, {"vamp", "4"}, {"vamp", "3"}, {"vamp", "2"}, {"vamp", "1"}, {"dungeon", "f3"}, {"dungeon", "f2"}, {"dungeon", "f1"}, {"dungeon", "e"}};
 	public static final Map<String, String> SLAYER_NAMES = Map.of("void", "Voidgloom", "blaze", "Inferno", "rev", "Revenant", "tara", "Tarantula", "sven", "Sven", "vamp", "Riftstalker");
 	public static final String[] KUUDRA_NAMES = {"", "Basic", "Hot", "Burning", "Fiery", "Infernal"};
-	static final Map<String, String> BOSS_TYPE = Map.of("Voidgloom Seraph", "void", "Inferno Demonlord", "blaze", "Revenant Horror", "rev", "Atoned Horror", "rev", "Tarantula Broodfather", "tara", "Conjoined Brood", "tara", "Sven Packmaster", "sven", "Riftstalker Bloodfiend", "vamp");
+	static final Map<String, String> BOSS_TYPE = Map.of("Voidgloom Seraph", "void", "Inferno Demonlord", "blaze", "Revenant Horror", "rev", "Atoned Horror", "rev", "Tarantula Broodfather", "tara", "Conjoined Brood", "tara", "Sven Packmaster", "sven", "Packmaster Soul", "sven", "Riftstalker Bloodfiend", "vamp");   // (1.0.17: Wolf Slayer Tier V, the Packmaster Soul)
 
 	public static String rowLabel(String type, String tier) { return switch (type) { case "kuudra" -> "Kuudra " + KUUDRA_NAMES[Integer.parseInt(tier)]; case "dungeon" -> tier.equals("e") ? "Entrance" : tier.toUpperCase(Locale.ROOT); default -> SLAYER_NAMES.getOrDefault(type, type) + " T" + tier; }; }
 	/** Command words for a price row (what /gcounter add expects). */
@@ -131,7 +131,7 @@ public final class Counter {
 			case "blaze", "inferno", "demonlord" -> "blaze";
 			case "rev", "revenant", "zombie" -> "rev";
 			case "tara", "tarantula", "spider" -> "tara";
-			case "sven", "wolf" -> "sven";
+			case "sven", "wolf", "packmaster" -> "sven";
 			case "vamp", "vampire", "riftstalker" -> "vamp";
 			default -> null;
 		};
@@ -192,11 +192,11 @@ public final class Counter {
 	static final Pattern KUUDRA_DEFEAT = Pattern.compile("^\\s*DEFEAT\\s*$");
 	static final Pattern SB_FLOOR = Pattern.compile("The Catacombs \\((E|[FM][1-7])\\)");
 	static final Pattern SB_KUUDRA = Pattern.compile("Kuudra's Hollow \\(T([1-5])\\)");
-	static final Pattern BOSS_TAG = Pattern.compile("(?:☠ )?(Voidgloom Seraph|Inferno Demonlord|Revenant Horror|Atoned Horror|Tarantula Broodfather|Conjoined Brood|Sven Packmaster|Riftstalker Bloodfiend)(?: ([IVX]{1,3}))?\\s+(.*)$");
+	static final Pattern BOSS_TAG = Pattern.compile("(?:☠ )?(Voidgloom Seraph|Inferno Demonlord|Revenant Horror|Atoned Horror|Tarantula Broodfather|Conjoined Brood|Sven Packmaster|Packmaster Soul|Riftstalker Bloodfiend)(?: ([IVX]{1,3}))?\\s+(.*)$");
 	/** The owner line Hypixel puts with a slayer boss ("Spawned by: Name"; also read: "Owner: Name", "Summoned by Name"). */
 	static final Pattern SPAWNED_BY = Pattern.compile("(?i)^(?:spawned by|owner|summoned by|spawner)\\s*:?\\s*(?:\\[[^\\]]+]\\s*)?(\\w{1,16})$");
 	/** The owner written into the boss's own tag: "Name's Voidgloom Seraph IV …". */
-	static final Pattern OWNER_IN_TAG = Pattern.compile("(?:^|☠ |\\s)(?:\\[[^\\]]+]\\s*)?(\\w{1,16})['’`]s? (?:Voidgloom|Inferno|Revenant|Atoned|Tarantula|Conjoined|Sven|Riftstalker)");
+	static final Pattern OWNER_IN_TAG = Pattern.compile("(?:^|☠ |\\s)(?:\\[[^\\]]+]\\s*)?(\\w{1,16})['’`]s? (?:Voidgloom|Inferno|Revenant|Atoned|Tarantula|Conjoined|Sven|Packmaster|Riftstalker)");
 	/** A line with only a player's name (a rank may come first): an owner line too, when that player is in your world. */
 	static final Pattern NAME_ONLY = Pattern.compile("^(?:\\[[^\\]]+]\\s*)?(\\w{3,16})$");
 	/** Hypixel's owner line above a slayer boss: "Name's SLAYER BOSS" (a rank may come first), or "Your SLAYER BOSS".
@@ -240,9 +240,9 @@ public final class Counter {
 	/** Your own bosses: with yourself as the client, "SLAYER QUEST COMPLETE!" in chat is Hypixel saying your boss died -
 	 *  one for your carry. The quest on your scoreboard says which boss it was, so another type or tier isn't counted;
 	 *  and a boss its name tag already counted isn't counted again. */
-	static final Pattern OWN_QUEST = Pattern.compile("(Voidgloom Seraph|Inferno Demonlord|Revenant Horror|Atoned Horror|Tarantula Broodfather|Conjoined Brood|Sven Packmaster|Riftstalker Bloodfiend)(?: ([IVX]{1,3}))?\\s*$");
+	static final Pattern OWN_QUEST = Pattern.compile("(Voidgloom Seraph|Inferno Demonlord|Revenant Horror|Atoned Horror|Tarantula Broodfather|Conjoined Brood|Sven Packmaster|Packmaster Soul|Riftstalker Bloodfiend)(?: ([IVX]{1,3}))?\\s*$");
 	/** "SLAYER BOSS! The Inferno Demonlord IV spawned!": what the one whose quest it is is told when their boss comes */
-	static final Pattern OWN_SPAWN = Pattern.compile("SLAYER BOSS!?\\W*(?:The )?(Voidgloom Seraph|Inferno Demonlord|Revenant Horror|Atoned Horror|Tarantula Broodfather|Conjoined Brood|Sven Packmaster|Riftstalker Bloodfiend)(?: ([IVX]{1,3}))?\\b.*spawned");
+	static final Pattern OWN_SPAWN = Pattern.compile("SLAYER BOSS!?\\W*(?:The )?(Voidgloom Seraph|Inferno Demonlord|Revenant Horror|Atoned Horror|Tarantula Broodfather|Conjoined Brood|Sven Packmaster|Packmaster Soul|Riftstalker Bloodfiend)(?: ([IVX]{1,3}))?\\b.*spawned");
 	static String ownType = null, ownTier = null; static long ownSpawnAt = 0;
 	static void ownBoss(long now) {
 		Minecraft mc = Minecraft.getInstance();
@@ -384,6 +384,7 @@ public final class Counter {
 			double dx = tag.getX() - e.getX(), dz = tag.getZ() - e.getZ(), h = dx * dx + dz * dz; if (h > 2.25) continue;
 			if (h + dy * 0.1 < bd) { bd = h + dy * 0.1; best = e; }
 		}
+		if (best == null && "sven".equals(type)) return mobUnder(mc, tag, null);   // (1.0.17: the Tier V Packmaster Soul may be no wolf: then the mob under its tag)
 		return best;
 	}
 	/** Which of your clients (for this slayer) the boss is facing: the nearest one within 15° of where it looks, else 30°

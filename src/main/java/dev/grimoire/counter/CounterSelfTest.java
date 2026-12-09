@@ -46,6 +46,13 @@ final class CounterSelfTest {
 		check("parse kuudra infernal", java.util.Arrays.equals(Counter.parse("kuudra", "infernal"), new String[]{"kuudra", "kuudra", "5"}));
 		check("parse dungeon m7", java.util.Arrays.equals(Counter.parse("dungeon", "M7"), new String[]{"dungeon", "dungeon", "m7"}));
 		check("parse nonsense", Counter.parse("eman", "9") == null && Counter.parse("cow", "1") == null && Counter.parse("dungeon", "f8") == null);
+		// (1.0.17) Wolf Slayer Tier V: the Packmaster Soul is a Sven T5 - its name tag, the spawn line, the quest on the scoreboard, its owner
+		check("parse packmaster 5", java.util.Arrays.equals(Counter.parse("packmaster", "5"), new String[]{"slayer", "sven", "5"}));
+		{ var m = Counter.BOSS_TAG.matcher("[Lv512] ☠ Packmaster Soul 60M❤"); check("Packmaster Soul tag is Sven T5", m.find() && "sven".equals(Counter.BOSS_TYPE.get(m.group(1))) && m.group(2) == null); }
+		{ var m = Counter.OWN_SPAWN.matcher("SLAYER BOSS! The Packmaster Soul spawned!"); check("Packmaster Soul spawn line", m.find() && "sven".equals(Counter.BOSS_TYPE.get(m.group(1)))); }
+		{ var m = Counter.OWN_QUEST.matcher("Packmaster Soul"); check("Packmaster Soul quest line", m.find() && m.group(2) == null); }
+		{ var m = Counter.OWNER_IN_TAG.matcher("Alex's Packmaster Soul 60M❤"); check("owner in a Packmaster Soul's tag", m.find() && m.group(1).equals("Alex")); }
+		check("Sven T5 has a price row", java.util.Arrays.stream(Counter.PRICE_ROWS).anyMatch(r -> r[0].equals("sven") && r[1].equals("5")));
 		// --- a dungeon run: counted only when it started with the client there, on the booked floor, and was won
 		fresh(); Counter.add("Alex", Counter.parse("dungeon", "f7"), 3); Counter.add("Bob", Counter.parse("dungeon", "f7"), 3); Counter.add("Steve", Counter.parse("dungeon", "m5"), 2);
 		Counter.dungeonFloor = "F7";

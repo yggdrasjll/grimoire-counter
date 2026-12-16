@@ -24,7 +24,7 @@ if (remapFile.exists()) {
 		filteringCharset = 'UTF-8'
 		filter { String line -> String s = line; pairs.each { p -> s = s.replace(p[0], p[1]) }; s }
 	}
-	sourceSets.main.java.srcDirs = [remapped]
+	sourceSets.main.java.srcDirs = [remapped, "src/mc${mcShort}/java"]   // (what a version needs of its own: src/mc<version>/java)
 	compileJava.dependsOn 'remapSources'
 }
 processResources {

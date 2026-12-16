@@ -1,0 +1,14 @@
+# Grimoire Counter - Copyright (c) 2026 Yggdrasjll. All rights reserved.
+# Not to be copied, modified, decompiled, reused or shared without Yggdrasjll's written permission. See LICENSE.txt.
+# 26.2 => 26.3, one a line: the 26.3 build compiles a copy of the source with these swapped, so the source stays one
+net.minecraft.world.entity.monster.EnderMan => net.minecraft.world.entity.monster.Enderman
+InputConstants.Type.KEYSYM => InputConstants.Type.KEYBOARD
+return new net.minecraft.client.input.KeyEvent(k, 0, mods); => return new net.minecraft.client.input.KeyEvent(k, org.lwjgl.sdl.SDLKeyboard.SDL_GetKeyFromScancode(k, (short) 0, false), mods, false);
+import net.minecraft.commands.SharedSuggestionProvider; => import dev.grimoire.counter.mc.Mc264;
+SharedSuggestionProvider.suggest( => Mc264.suggest(
+net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI( => dev.grimoire.counter.mc.Mc264.forUI(
+SimpleSoundInstance.forUI( => dev.grimoire.counter.mc.Mc264.forUI(
+(g, dt) -> => (dev.grimoire.counter.mc.Mc264.Hud2) (g, dt) ->
+public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float pt) {} => public void extractBackground(GuiGraphicsExtractor g) {}
+public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) { => public void extractRenderState(GuiGraphicsExtractor g) { int mx = g.mouseX(), my = g.mouseY(); float dt = g.partialTicks();
+.visit((st => .visitUnbounded((st

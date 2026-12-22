@@ -97,10 +97,16 @@ public final class CounterScreen extends Screen {
 		set(focus, v.substring(0, a) + ok + v.substring(b)); caret = anchor = a + ok.length();
 	}
 	/** typing goes into this bar, all of its text selected */
+	// (1.0.18) Minecraft 26.3 and newer read the keyboard through SDL, which sends typed letters only while "text input" is on (the
+	// game turns it on only for its own text boxes): on while one of these boxes has the keyboard, off when it lets go or the screen closes
+	boolean textOn;
+	void textInput(boolean on) { if (on == textOn) return; textOn = on; /*TEXTINPUT*/ }
+	@Override public void removed() { textInput(false); super.removed(); }
 	void focusOn(String key) { focus = key; fStart = 0; anchor = 0; caret = key == null ? 0 : value(key).length(); }
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
+		textInput(focus != null);
 		Font f = font; int W = width, H = height; hits.clear(); tip = null; var D = Counter.D;
 		if (moving) { // only the counter, to drag
 			g.fill(0, 0, W, H, alpha(0x040814, 120));

@@ -12,3 +12,4 @@ SimpleSoundInstance.forUI( => dev.grimoire.counter.mc.Mc264.forUI(
 public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float pt) {} => public void extractBackground(GuiGraphicsExtractor g) {}
 public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) { => public void extractRenderState(GuiGraphicsExtractor g) { int mx = g.mouseX(), my = g.mouseY(); float dt = g.partialTicks();
 .visit((st => .visitUnbounded((st
+/*TEXTINPUT*/ => var tim = Minecraft.getInstance().textInputManager(); if (on) tim.startTextInput(this); else tim.stopTextInput(this);

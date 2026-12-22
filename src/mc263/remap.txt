@@ -4,3 +4,4 @@
 net.minecraft.world.entity.monster.EnderMan => net.minecraft.world.entity.monster.Enderman
 InputConstants.Type.KEYSYM => InputConstants.Type.KEYBOARD
 return new net.minecraft.client.input.KeyEvent(k, 0, mods); => return new net.minecraft.client.input.KeyEvent(k, org.lwjgl.sdl.SDLKeyboard.SDL_GetKeyFromScancode(k, (short) 0, false), mods);
+/*TEXTINPUT*/ => var tim = Minecraft.getInstance().textInputManager(); if (on) tim.startTextInput(this); else tim.stopTextInput(this);

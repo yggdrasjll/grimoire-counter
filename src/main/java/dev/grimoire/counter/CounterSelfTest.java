@@ -32,7 +32,11 @@ final class CounterSelfTest {
 		if (t == 200 && mc.gui.screen() instanceof CounterScreen cs) { cs.scroll = 9999; say("SHOT prices"); }
 		if (t == 260 && mc.gui.screen() instanceof CounterScreen cs) { cs.moving = true; say("SHOT move"); }
 		if (t == 320 && mc.gui.screen() instanceof CounterScreen cs) { cs.moving = false; cs.scroll = 0; cs.pick = Counter.D.carries.get(0); say("SHOT pick"); }
-		if (t == 380) { mc.gui.setScreen(null); say("done"); }
+		// (1.0.18) typing with a real keyboard (26.3 and newer read it through SDL: letters come only while text input is on)
+		if (t == 380) { CounterScreen.addName = ""; CounterScreen ts = new CounterScreen(); mc.gui.setScreen(ts); ts.focusOn("name"); }
+		if (t == 400) say("TYPEME Steve");
+		if (t == 560 && mc.gui.screen() instanceof CounterScreen cs) { say("typed with the keyboard: '" + CounterScreen.addName + "' · text input " + cs.textOn + " (expect 'Steve', true)"); say("SHOT typed"); }
+		if (t == 580) { CounterScreen.addName = ""; mc.gui.setScreen(null); say("done"); }
 	}
 	/** a counter of its own, in memory */
 	static void fresh() { Counter.D = new Counter.Data(); Counter.D.chatLines = false; Counter.dungeonStarted = false; Counter.kuudraStarted = false; Counter.dungeonFloor = null; Counter.kuudraTier = null; Counter.dirtyAt = 0; }

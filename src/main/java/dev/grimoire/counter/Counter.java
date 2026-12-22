@@ -66,6 +66,8 @@ public final class Counter {
 		public boolean hud = true, auto = true, announce = false, chatLines = true, tradeSuggest = true, self = true, killTime = true, killText = true, deathWarn = true, spawnLine = true, copyCount = true;
 		/** the count in party chat was switched on once (it is on unless you turn it off) */
 		public boolean partyOnce = false;
+		/** (1.0.19) the counter's title says what the carries still to do bring in, at your price list */
+		public boolean hudToGo = true;
 		/** said in party chat, with the count behind it, when you count a boss its client died on ("" = nothing extra) */
 		public String deathMsg = "";
 		public int hudX = 6, hudY = 40; public float hudScale = 1f;
@@ -96,6 +98,9 @@ public final class Counter {
 	/** The price list's row for a carry ("void|4", "dungeon|f7", "kuudra|3"). */
 	public static String priceKey(Carry c) { return switch (c.kind) { case "slayer" -> c.type + "|" + c.tier; case "dungeon" -> "dungeon|" + c.tier; default -> "kuudra|" + c.tier; }; }
 	/** Coins per carry: the first price in the list for that row (0: none set). */
+	/** (1.0.19) what the carries still to do bring in at your price list (each carry's first price), in coins; 0 if none is priced */
+	public static double toGo(List<Carry> rows) { double t = 0; for (Carry c : rows) t += unitPrice(c) * Math.max(0, c.total - c.done); return t; }
+	public static String shortCoins(double v) { return v >= 1e9 ? String.format(Locale.ROOT, "%.2fB", v / 1e9) : v >= 1e6 ? String.format(Locale.ROOT, "%.1fM", v / 1e6) : String.format(Locale.ROOT, "%.0fk", v / 1e3); }
 	public static double unitPrice(Carry c) { List<Double> pl = priceList(priceKey(c)); return pl.isEmpty() ? 0 : pl.get(0) * 1e6; }
 
 	// ---------- persistence: config/grimoire-counter/counter.json ----------

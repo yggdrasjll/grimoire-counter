@@ -218,6 +218,12 @@ final class CounterSelfTest {
 		cs.keyPressed(key(com.mojang.blaze3d.platform.InputConstants.KEY_TAB, 0)); check("Tab goes to the count, all selected", "amount".equals(cs.focus) && cs.anchor == 0 && cs.caret == 1);
 		net.minecraft.client.Minecraft.getInstance().keyboardHandler.setClipboard("1a2b3c4d5"); cs.keyPressed(key(com.mojang.blaze3d.platform.InputConstants.KEY_V, CTRL)); check("pasting into the count keeps only digits, four at most", CounterScreen.addAmount.equals("1234"));
 		cs.focusOn("void|4"); cs.keyPressed(key(com.mojang.blaze3d.platform.InputConstants.KEY_A, CTRL)); for (char ch : "1.5, 2".toCharArray()) cs.charTyped(new net.minecraft.client.input.CharacterEvent(ch)); check("a price bar the same way", Counter.D.prices.get("void|4").equals("1.5, 2"));
+		// (1.0.19) a left click is a left click on every version (26.3 numbers the buttons as SDL does: 1 left, 3 right)
+		cs.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(-500, -500, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0)), false); check("a left click counts as left", cs.lastButton == 0);
+		cs.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(-500, -500, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT, 0)), false); check("a right click counts as right", cs.lastButton == 1);
+		// (1.0.19) the coins the carries still to do bring in
+		{ fresh(); Counter.D.prices.put("void|4", "1.5, 2"); Counter.Carry a = Counter.add("Alex", Counter.parse("void", "4"), 10); a.done = 3; Counter.Carry b = Counter.add("Steve", Counter.parse("blaze", "3"), 2); b.done = 2;
+		  check("coins to go: 7 left at 1.5M, a finished one and an unpriced one add nothing", Math.abs(Counter.toGo(Counter.D.carries) - 10_500_000) < 1 && Counter.shortCoins(Counter.toGo(Counter.D.carries)).equals("10.5M")); Counter.dirtyAt = 0; }
 		CounterScreen.addName = ""; CounterScreen.addAmount = "1";
 		Counter.presentTest = null;
 	}

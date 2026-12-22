@@ -149,6 +149,8 @@ public final class CounterScreen extends Screen {
 		bx += btn(g, f, (D.spawnLine ? "✔ " : "✘ ") + "Boss spawned line", bx, y, mx, my, D.spawnLine, "A line in your chat when a slayer client's boss has spawned, saying whose it is. Only you see it.", () -> { D.spawnLine = !D.spawnLine; Counter.save(); });
 		if (bx + f.width("✔ Client death warning") + 14 > x + w) { bx = x; y += 20; }
 		bx += btn(g, f, (D.deathWarn ? "✔ " : "✘ ") + "Client death warning", bx, y, mx, my, D.deathWarn, "When the chat says a slayer client died while their boss was up: a red line in your chat, a title and a sound. The boss is gone and nothing counts: they need to spawn a new one - or press [count 1 anyway] on that line.", () -> { D.deathWarn = !D.deathWarn; Counter.save(); });
+		if (bx + f.width("✔ Coins to go") + 14 > x + w) { bx = x; y += 20; }
+		bx += btn(g, f, (D.hudToGo ? "✔ " : "✘ ") + "Coins to go", bx, y, mx, my, D.hudToGo, "The counter's title says what the carries still to do bring in, at your price list (each carry's first price): \"Grimoire · Counter · 12.5M to go\". Nothing when no carry has a price.", () -> { D.hudToGo = !D.hudToGo; Counter.save(); });   // (1.0.19)
 		if (bx + f.width("Move the counter") + 14 > x + w) { bx = x; y += 20; }
 		btn(g, f, "Move the counter", bx, y, mx, my, false, "Drag it where you want it on screen; the wheel sizes it.", () -> { moving = true; focus = null; });
 		y += 24;

@@ -13,3 +13,5 @@ public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float pt) 
 public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) { => public void extractRenderState(GuiGraphicsExtractor g) { int mx = g.mouseX(), my = g.mouseY(); float dt = g.partialTicks();
 .visit((st => .visitUnbounded((st
 /*TEXTINPUT*/ => var tim = Minecraft.getInstance().textInputManager(); if (on) tim.startTextInput(this); else tim.stopTextInput(this);
+# (1.0.19) the mouse buttons as the game numbers them from 26.3 (SDL: 1 left, 3 right) to the old count (0 left, 1 right)
+e.button() => (e.button() == 1 ? 0 : e.button() == 3 ? 1 : e.button())

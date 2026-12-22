@@ -22,13 +22,15 @@ final class CounterHud {
 		List<Counter.Carry> rows = D.carries;
 		if (rows.isEmpty() && !preview) return new int[]{0, 0};
 		if (rows.isEmpty()) { rows = new ArrayList<>(); Counter.Carry c = new Counter.Carry(); c.player = "Client"; c.kind = "slayer"; c.type = "void"; c.tier = "4"; c.total = 10; c.done = 3; rows.add(c); }
-		int w = f.width("Grimoire · Counter") + 16;
+		String toGo = null; if (D.hudToGo && !D.carries.isEmpty()) { double t = Counter.toGo(rows); if (t > 0) toGo = " · " + Counter.shortCoins(t) + " to go"; }   // (1.0.19)
+		int w = f.width("Grimoire · Counter" + (toGo == null ? "" : toGo)) + 16;
 		for (Counter.Carry c : rows) w = Math.max(w, f.width(c.player + "  " + c.label() + "  " + c.done + "/" + c.total + "  SPAWNED") + 22);
 		int h = 16 + rows.size() * 16 + 2;
 		g.pose().pushMatrix();
 		g.pose().translate(D.hudX, D.hudY); g.pose().scale(D.hudScale, D.hudScale);
 		g.fill(0, 0, w, h, 0xD0081024); g.outline(0, 0, w, h, BORDER); g.fill(0, 0, 2, h, GILT);
 		g.text(f, "Grimoire", 7, 4, GILT, true); g.text(f, " · Counter", 7 + f.width("Grimoire"), 4, MUTED, true);
+		if (toGo != null) g.text(f, toGo, 7 + f.width("Grimoire · Counter"), 4, GILT, true);
 		int y = 16;
 		for (Counter.Carry c : rows) {
 			int x = 7;
